@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | COURTLY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@400;700&family=Kaushan+Script&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home">
+
+  <header class="header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="logo" href="index.html">COURTLY<small>PREMIUM TENNIS CLUB</small></a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-controls="nav-links" aria-expanded="false">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a class="active" href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="tournaments.html">Tournaments</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero" id="slider">
+      <div class="slide">
+        <img src="images/court-clay.jpg" alt="Clay tennis court on a green hillside">
+      </div>
+      <div class="slide">
+        <img src="images/runner.jpg" alt="Tennis player running on a clay court">
+      </div>
+      <div class="slide">
+        <img src="images/cocktail.jpg" alt="Tennis ball in a glass on a clay court">
+      </div>
+
+      <div class="hero-text">
+        <h1>A Tradition of Play.</h1>
+        <p>Discover the world of tennis and padel. Explore tournaments, find your equipment and become part of a community built around the love of the game.</p>
+        <a class="btn" href="about.html">Explore Courtly</a>
+        <a class="btn btn-outline" href="#intro">Discover More</a>
+      </div>
+
+      <div class="slider-controls">
+        <span class="dot" data-slide="0" aria-label="Go to slide 1"></span>
+        <span class="dot" data-slide="1" aria-label="Go to slide 2"></span>
+        <span class="dot" data-slide="2" aria-label="Go to slide 3"></span>
+        <button id="prev" type="button" aria-label="Previous slide">&#8592;</button>
+        <button id="next" type="button" aria-label="Next slide">&#8594;</button>
+      </div>
+    </section>
+
+    <section class="section" id="intro">
+      <div class="container two-columns">
+        <div>
+          <img class="photo-round" src="images/court-aerial.jpg" alt="Tennis court seen from above with long shadows">
+        </div>
+        <div>
+          <span class="small-title">Welcome to COURTLY</span>
+          <h2>More than a <span class="script">club</span></h2>
+          <p>COURTLY is a place for people who love tennis and padel. We combine the elegance of a classic European tennis club with a modern, friendly community.</p>
+          <p>Here you can train, play tournaments, buy your equipment and meet other players who love the game as much as you do.</p>
+          <a class="btn" href="about.html">Our story</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-sand">
+      <div class="container">
+        <span class="small-title">Featured tournaments</span>
+        <h2>What's <span class="script">next</span></h2>
+
+        <div class="cards">
+          <article class="card">
+            <img src="images/clay-match.jpg" alt="Two players on a clay court seen from above">
+            <div class="card-body">
+              <span class="label">Tennis</span>
+              <h3>Spring Grass Open</h3>
+              <p>12 - 16 May 2027, Main Lawn</p>
+              <a href="tournaments.html">View details &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="images/chic.jpg" alt="Director chair with a cream sweater beside a tennis net">
+            <div class="card-body">
+              <span class="label">Padel</span>
+              <h3>Courtly Padel Cup</h3>
+              <p>3 - 4 July 2027, Court Pavilion</p>
+              <a href="tournaments.html">View details &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="images/court-clay.jpg" alt="Clay court on a hill">
+            <div class="card-body">
+              <span class="label">Tennis</span>
+              <h3>Summer Invitational</h3>
+              <p>21 - 25 August 2027, Centre Court</p>
+              <a href="tournaments.html">View details &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <span class="small-title">From our shop</span>
+        <h2>Selected <span class="script">products</span></h2>
+
+        <div class="cards">
+          <article class="card">
+            <img src="images/chic-chair.jpg" alt="Cream cable-knit sweater on a wooden chair">
+            <div class="card-body">
+              <span class="label">Apparel</span>
+              <h3>Cable-Knit Tennis Sweater</h3>
+              <p>&euro;140</p>
+              <a href="shop.html">Go to shop &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="images/chic-balls.jpg" alt="Three tennis balls on a green court">
+            <div class="card-body">
+              <span class="label">Tennis &middot; Balls</span>
+              <h3>Grass Court Balls, Three</h3>
+              <p>&euro;9</p>
+              <a href="shop.html">Go to shop &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="images/chic-table.jpg" alt="Wooden folding table with a glass of water">
+            <div class="card-body">
+              <span class="label">Accessories</span>
+              <h3>Wooden Side Table</h3>
+              <p>&euro;85</p>
+              <a href="shop.html">Go to shop &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark">
+      <div class="container">
+        <span class="small-title">Lifestyle</span>
+        <h2>Tennis and padel in <span class="script">summer</span></h2>
+        <div class="gallery">
+          <img src="images/clay-match.jpg" alt="Two players on a clay court">
+          <img src="images/runner.jpg" alt="Tennis player in motion">
+          <img src="images/chic.jpg" alt="Chair, umbrella and tennis balls on a green court">
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container two-columns">
+        <div>
+          <span class="small-title">Our community</span>
+          <h2>Play. Compete. <span class="script">Belong.</span></h2>
+          <p>Players, fans and coaches meet at COURTLY for the matches and stay for the good company. Everyone is welcome, from beginners to experienced players.</p>
+          <a class="btn" href="register.html">Become a member</a>
+        </div>
+        <div>
+          <img class="photo-normal" src="images/coach-girl.jpg" alt="Coach talking to a young player">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="logo" href="index.html">COURTLY<small>PREMIUM TENNIS CLUB</small></a>
+          <p>A premium tennis and padel club for people who love the game.</p>
+          <div class="social">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Facebook">FB</a>
+            <a href="#" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Quick links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="tournaments.html">Tournaments</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Newsletter</h4>
+          <p>Subscribe to get news about tournaments and new products.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" id="newsletter-email" name="email" placeholder="Your email" aria-label="Your email" required>
+            <button class="btn" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <p class="copyright">&copy; 2026 COURTLY. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

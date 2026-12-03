@@ -1,12 +1,235 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COURTLY | Tennis & Padel</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | COURTLY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@400;700&family=Kaushan+Script&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <h1>Welcome to My Website Courtly Tennis Padel</h1>
+<body class="login">
+
+  <header class="header">
+    <nav class="navbar">
+      <a class="logo" href="index.html">COURTLY<small>PREMIUM TENNIS CLUB</small></a>
+      <button class="menu-btn" id="menu-btn" type="button">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="tournaments.html">Tournaments</a></li>
+        <li><a class="active" href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="login-page">
+
+    <section class="login-photo">
+      <img src="images/court-clay.jpg" alt="Clay tennis court on a green hill">
+      <p>Every great match begins with showing up.</p>
+    </section>
+
+    <section class="login-form-side">
+      <span class="small-title">Members</span>
+      <h1>Welcome back</h1>
+      <p>Log in to see your tournaments and orders.</p>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" minlength="8" required>
+          <button class="show-btn" type="button" data-for="password">Show</button>
+        </div>
+
+        <div class="form-row">
+          <label><input type="checkbox" id="remember">Remember me</label>
+          <a href="#" id="forgot-link">Forgot password?</a>
+        </div>
+
+        <p class="message" id="login-message"></p>
+        <button class="btn btn-full" type="submit">Login</button>
+      </form>
+
+      <p style="margin-top: 24px;">New to COURTLY? <a href="register.html">Register here</a></p>
+
+      <form id="reset-form">
+        <h3>Reset your password</h3>
+        <div class="field">
+          <label for="reset-email">Email address</label>
+          <input type="email" id="reset-email" required>
+        </div>
+        <div class="field">
+          <label for="new-password">New password</label>
+          <input type="password" id="new-password" minlength="8" required>
+        </div>
+        <p class="message" id="reset-message"></p>
+        <button class="btn" type="submit">Change password</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="logo" href="index.html">COURTLY<small>PREMIUM TENNIS CLUB</small></a>
+          <p>A premium tennis and padel club for people who love the game.</p>
+          <div class="social">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Facebook">FB</a>
+            <a href="#" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="tournaments.html">Tournaments</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Newsletter</h4>
+          <p>Subscribe to get news about tournaments and new products.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" id="newsletter-email" placeholder="Your email" required>
+            <button class="btn" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <p class="copyright">&copy; 2026 COURTLY. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | COURTLY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@400;700&family=Kaushan+Script&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login">
+
+  <header class="header">
+    <nav class="navbar">
+      <a class="logo" href="index.html">COURTLY<small>PREMIUM TENNIS CLUB</small></a>
+      <button class="menu-btn" id="menu-btn" type="button">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="tournaments.html">Tournaments</a></li>
+        <li><a class="active" href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="login-page">
+
+    <section class="login-photo">
+      <img src="images/court-clay.jpg" alt="Clay tennis court on a green hill">
+      <p>Every great match begins with showing up.</p>
+    </section>
+
+    <section class="login-form-side">
+      <span class="small-title">Members</span>
+      <h1>Welcome back</h1>
+      <p>Log in to see your tournaments and orders.</p>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" minlength="8" required>
+          <button class="show-btn" type="button" data-for="password">Show</button>
+        </div>
+
+        <div class="form-row">
+          <label><input type="checkbox" id="remember">Remember me</label>
+          <a href="#" id="forgot-link">Forgot password?</a>
+        </div>
+
+        <p class="message" id="login-message"></p>
+        <button class="btn btn-full" type="submit">Login</button>
+      </form>
+
+      <p style="margin-top: 24px;">New to COURTLY? <a href="register.html">Register here</a></p>
+
+      <form id="reset-form">
+        <h3>Reset your password</h3>
+        <div class="field">
+          <label for="reset-email">Email address</label>
+          <input type="email" id="reset-email" required>
+        </div>
+        <div class="field">
+          <label for="new-password">New password</label>
+          <input type="password" id="new-password" minlength="8" required>
+        </div>
+        <p class="message" id="reset-message"></p>
+        <button class="btn" type="submit">Change password</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="logo" href="index.html">COURTLY<small>PREMIUM TENNIS CLUB</small></a>
+          <p>A premium tennis and padel club for people who love the game.</p>
+          <div class="social">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Facebook">FB</a>
+            <a href="#" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="tournaments.html">Tournaments</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Newsletter</h4>
+          <p>Subscribe to get news about tournaments and new products.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" id="newsletter-email" placeholder="Your email" required>
+            <button class="btn" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <p class="copyright">&copy; 2026 COURTLY. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

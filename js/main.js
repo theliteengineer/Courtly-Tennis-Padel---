@@ -1,12 +1,13 @@
 
-
-
 var menuBtn = document.getElementById("menu-btn");
 var navLinks = document.getElementById("nav-links");
 
 if (menuBtn && navLinks) {
   menuBtn.addEventListener("click", function () {
     navLinks.classList.toggle("open");
+
+    var isOpen = navLinks.classList.contains("open");
+    menuBtn.setAttribute("aria-expanded", isOpen);
   });
 }
 
@@ -45,6 +46,8 @@ function showSlide(index) {
 }
 
 function startSlider() {
+  clearInterval(sliderTimer);
+
   sliderTimer = setInterval(function () {
     showSlide(currentSlide + 1);
   }, 6000);
@@ -57,7 +60,6 @@ if (slides.length > 0) {
   if (nextBtn) {
     nextBtn.addEventListener("click", function () {
       showSlide(currentSlide + 1);
-      clearInterval(sliderTimer);
       startSlider();
     });
   }
@@ -65,7 +67,6 @@ if (slides.length > 0) {
   if (prevBtn) {
     prevBtn.addEventListener("click", function () {
       showSlide(currentSlide - 1);
-      clearInterval(sliderTimer);
       startSlider();
     });
   }
@@ -73,9 +74,11 @@ if (slides.length > 0) {
   dots.forEach(function (dot) {
     dot.addEventListener("click", function () {
       var slideNumber = Number(this.getAttribute("data-slide"));
-      showSlide(slideNumber);
-      clearInterval(sliderTimer);
-      startSlider();
+
+      if (!Number.isNaN(slideNumber)) {
+        showSlide(slideNumber);
+        startSlider();
+      }
     });
   });
 
@@ -102,6 +105,7 @@ showButtons.forEach(function (button) {
   });
 });
 
+
 async function hashPassword(password) {
   var data = new TextEncoder().encode(password);
   var result = await crypto.subtle.digest("SHA-256", data);
@@ -114,8 +118,12 @@ async function hashPassword(password) {
 
 
 function getUsers() {
-  var users = localStorage.getItem("cl_users");
-  return users ? JSON.parse(users) : [];
+  try {
+    var savedUsers = localStorage.getItem("cl_users");
+    return savedUsers ? JSON.parse(savedUsers) : [];
+  } catch (error) {
+    return [];
+  }
 }
 
 
@@ -136,41 +144,54 @@ if (loginForm) {
   loginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    var email = document.getElementById("email").value.trim().toLowerCase();
-    var password = document.getElementById("password").value;
+    var emailInput = document.getElementById("email");
+    var passwordInput = document.getElementById("password");
+    var remember = document.getElementById("remember");
+
+    if (!emailInput || !passwordInput || !loginMessage) return;
+
+    var email = emailInput.value.trim().toLowerCase();
+    var password = passwordInput.value;
     var user = findUser(email);
+
+    loginMessage.className = "message";
 
     if (!user) {
       loginMessage.textContent = "No account found with this email. Please register first.";
       return;
     }
 
-    var passwordHash = await hashPassword(password);
+    try {
+      var passwordHash = await hashPassword(password);
 
-    if (passwordHash !== user.hash) {
-      loginMessage.textContent = "Wrong password. Please try again.";
-      return;
+      if (passwordHash !== user.hash) {
+        loginMessage.textContent = "Wrong password. Please try again.";
+        return;
+      }
+
+      var session = JSON.stringify({
+        first: user.first,
+        email: user.email
+      });
+
+      if (remember && remember.checked) {
+        localStorage.setItem("cl_session", session);
+        sessionStorage.removeItem("cl_session");
+      } else {
+        sessionStorage.setItem("cl_session", session);
+        localStorage.removeItem("cl_session");
+      }
+
+      loginMessage.className = "message ok";
+      loginMessage.textContent = "Welcome back, " + user.first + "!";
+
+      setTimeout(function () {
+        window.location.href = "index.html";
+      }, 1200);
+
+    } catch (error) {
+      loginMessage.textContent = "Something went wrong. Please try again.";
     }
-
-    var session = JSON.stringify({
-      first: user.first,
-      email: user.email
-    });
-
-    var remember = document.getElementById("remember");
-
-    if (remember && remember.checked) {
-      localStorage.setItem("cl_session", session);
-    } else {
-      sessionStorage.setItem("cl_session", session);
-    }
-
-    loginMessage.className = "message ok";
-    loginMessage.textContent = "Welcome back, " + user.first + "!";
-
-    setTimeout(function () {
-      window.location.href = "index.html";
-    }, 1200);
   });
 
 
@@ -186,24 +207,38 @@ if (loginForm) {
     resetForm.addEventListener("submit", async function (event) {
       event.preventDefault();
 
-      var email = document.getElementById("reset-email").value.trim().toLowerCase();
-      var newPassword = document.getElementById("new-password").value;
+      var emailInput = document.getElementById("reset-email");
+      var passwordInput = document.getElementById("new-password");
+      var resetMessage = document.getElementById("reset-message");
+
+      if (!emailInput || !passwordInput || !resetMessage) return;
+
+      var email = emailInput.value.trim().toLowerCase();
+      var newPassword = passwordInput.value;
       var users = getUsers();
+
       var foundUser = users.find(function (user) {
         return user.email === email;
       });
 
-      var resetMessage = document.getElementById("reset-message");
+      resetMessage.className = "message";
 
-      if (foundUser) {
+      if (!foundUser) {
+        resetMessage.textContent = "No account found with this email.";
+        return;
+      }
+
+      try {
         foundUser.hash = await hashPassword(newPassword);
         localStorage.setItem("cl_users", JSON.stringify(users));
 
         resetMessage.className = "message ok";
         resetMessage.textContent = "Password changed. You can log in now.";
-      } else {
-        resetMessage.className = "message";
-        resetMessage.textContent = "No account found with this email.";
+
+        resetForm.reset();
+
+      } catch (error) {
+        resetMessage.textContent = "Something went wrong. Please try again.";
       }
     });
   }
@@ -216,9 +251,16 @@ if (newsletterForm) {
   newsletterForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    var email = document.getElementById("newsletter-email").value;
+    var emailInput = document.getElementById("newsletter-email");
+
+    if (!emailInput) return;
+
+    var email = emailInput.value.trim();
+
+    if (!email) return;
 
     alert("Thank you! " + email + " is now subscribed.");
+
     newsletterForm.reset();
   });
 }

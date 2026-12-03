@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | COURTLY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@400;700&family=Kaushan+Script&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="shop">
+
+  <header class="header">
+    <nav class="navbar">
+      <a class="logo" href="index.html">COURTLY<small>PREMIUM TENNIS CLUB</small></a>
+      <button class="menu-btn" id="menu-btn" type="button">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a class="active" href="shop.html">Shop</a></li>
+        <li><a href="tournaments.html">Tournaments</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+      <img src="images/blog4.jpg" alt="Tennis racket and balls on grass">
+      <div class="page-hero-text">
+        <h1>The Courtly <span class="script" style="color:#E08A4F">shop</span></h1>
+        <p>Equipment and clothing for tennis and padel.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="toolbar">
+          <div class="filters" id="category-filters">
+          <button class="filter-btn active" type="button" data-category="all">All</button>
+          <button class="filter-btn" type="button" data-category="tennis">Tennis</button>
+          <button class="filter-btn" type="button" data-category="padel">Padel</button>
+          <button class="filter-btn" type="button" data-category="rackets">Rackets</button>
+          <button class="filter-btn" type="button" data-category="balls">Balls</button>
+          <button class="filter-btn" type="button" data-category="accessories">Accessories</button>
+          <button class="filter-btn" type="button" data-category="apparel">Apparel</button>
+          </div>
+          <div class="tools">
+            <input type="search" id="search" placeholder="Search products" aria-label="Search products">
+            <select id="sort" aria-label="Sort products">
+              <option value="default">Sort by</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+            <button class="btn" id="cart-btn" type="button">Cart (<span id="cart-count">0</span>)</button>
+          </div>
+        </div>
+
+        <p class="message" id="no-results" hidden>No products found.</p>
+
+        <div class="product-grid" id="product-grid">
+        <article class="product" data-id="1" data-name="Heritage Tennis Racket" data-price="189" data-category="tennis rackets">
+          <img src="images/blog4.jpg" alt="Tennis racket and balls on grass">
+          <div class="product-info">
+            <span class="label">Tennis · Rackets</span>
+            <h3>Heritage Tennis Racket</h3>
+            <p class="price">&euro;189</p>
+            <button class="btn add-btn" type="button">Add to cart</button>
+          </div>
+        </article>
+        <article class="product" data-id="2" data-name="Pro Padel Racket" data-price="229" data-category="padel rackets">
+          <div class="no-photo">Pro Padel Racket</div>
+          <div class="product-info">
+            <span class="label">Padel · Rackets</span>
+            <h3>Pro Padel Racket</h3>
+            <p class="price">&euro;229</p>
+            <button class="btn add-btn" type="button">Add to cart</button>
+          </div>
+        </article>
+        <article class="product" data-id="3" data-name="Grass Court Balls, Three" data-price="9" data-category="tennis balls">
+          <img src="images/chic-balls.jpg" alt="Three tennis balls on a green court">
+          <div class="product-info">
+            <span class="label">Tennis · Balls</span>
+            <h3>Grass Court Balls, Three</h3>
+            <p class="price">&euro;9</p>
+            <button class="btn add-btn" type="button">Add to cart</button>
+          </div>
+        </article>
+        <article class="product" data-id="4" data-name="Padel Balls, Three" data-price="8" data-category="padel balls">
+          <div class="no-photo">Padel Balls, Three</div>
+          <div class="product-info">
+            <span class="label">Padel · Balls</span>
+            <h3>Padel Balls, Three</h3>
+            <p class="price">&euro;8</p>
+            <button class="btn add-btn" type="button">Add to cart</button>
+          </div>
+        </article>
+        <article class="product" data-id="5" data-name="Wool Court Blanket" data-price="120" data-category="accessories">
+          <img src="images/blog6.jpg" alt="Director chairs and rackets on a court">
+          <div class="product-info">
+            <span class="label">Accessories</span>
+            <h3>Wool Court Blanket</h3>
+            <p class="price">&euro;120</p>
+            <button class="btn add-btn" type="button">Add to cart</button>
+          </div>
+        </article>
+        <article class="product" data-id="6" data-name="Leather Racket Bag" data-price="210" data-category="accessories">
+          <div class="no-photo">Leather Racket Bag</div>
+          <div class="product-info">
+            <span class="label">Accessories</span>
+            <h3>Leather Racket Bag</h3>
+            <p class="price">&euro;210</p>
+            <button class="btn add-btn" type="button">Add to cart</button>
+          </div>
+        </article>
+        <article class="product" data-id="7" data-name="Pleated Tennis Skirt" data-price="95" data-category="apparel">
+          <img src="images/blog1.jpg" alt="Player in a white tennis dress">
+          <div class="product-info">
+            <span class="label">Apparel</span>
+            <h3>Pleated Tennis Skirt</h3>
+            <p class="price">&euro;95</p>
+            <button class="btn add-btn" type="button">Add to cart</button>
+          </div>
+        </article>
+        <article class="product" data-id="8" data-name="Club Polo, Ivory" data-price="85" data-category="apparel">
+          <img src="images/head-coach.jpg" alt="Coach wearing a white polo shirt">
+          <div class="product-info">
+            <span class="label">Apparel</span>
+            <h3>Club Polo, Ivory</h3>
+            <p class="price">&euro;85</p>
+            <button class="btn add-btn" type="button">Add to cart</button>
+          </div>
+        </article>
+        <article class="product" data-id="9" data-name="Kids Tennis Set" data-price="75" data-category="apparel">
+          <img src="images/blog5.jpg" alt="Two children in tennis outfits">
+          <div class="product-info">
+            <span class="label">Apparel</span>
+            <h3>Kids Tennis Set</h3>
+            <p class="price">&euro;75</p>
+            <button class="btn add-btn" type="button">Add to cart</button>
+          </div>
+        </article>
+          <article class="product" data-id="10" data-name="Cable-Knit Tennis Sweater" data-price="140" data-category="apparel">
+          <img src="images/chic-chair.jpg" alt="Cream cable-knit sweater on a wooden chair">
+          <div class="product-info">
+            <span class="label">Apparel</span>
+            <h3>Cable-Knit Tennis Sweater</h3>
+            <p class="price">&euro;140</p>
+            <button class="btn add-btn" type="button">Add to cart</button>
+          </div>
+        </article>
+        <article class="product" data-id="11" data-name="Wooden Side Table" data-price="85" data-category="accessories">
+          <img src="images/chic-table.jpg" alt="Wooden folding table with a glass of water">
+          <div class="product-info">
+            <span class="label">Accessories</span>
+            <h3>Wooden Side Table</h3>
+            <p class="price">&euro;85</p>
+            <button class="btn add-btn" type="button">Add to cart</button>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <aside class="cart" id="cart">
+      <h3>Your cart</h3>
+      <div id="cart-items"></div>
+      <p class="cart-total">Total: &euro;<span id="cart-total">0</span></p>
+      <button class="btn btn-full" id="checkout-btn" type="button">Checkout</button>
+      <p class="message" id="cart-message"></p>
+      <button class="details-btn" id="close-cart" type="button">Close cart</button>
+    </aside>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="logo" href="index.html">COURTLY<small>PREMIUM TENNIS CLUB</small></a>
+          <p>A premium tennis and padel club for people who love the game.</p>
+          <div class="social">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Facebook">FB</a>
+            <a href="#" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="tournaments.html">Tournaments</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Newsletter</h4>
+          <p>Subscribe to get news about tournaments and new products.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" id="newsletter-email" placeholder="Your email" required>
+            <button class="btn" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <p class="copyright">&copy; 2026 COURTLY. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

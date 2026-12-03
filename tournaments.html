@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tournaments | COURTLY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@400;700&family=Kaushan+Script&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="tournaments">
+
+  <header class="header">
+    <nav class="navbar">
+      <a class="logo" href="index.html">COURTLY<small>PREMIUM TENNIS CLUB</small></a>
+      <button class="menu-btn" id="menu-btn" type="button">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a class="active" href="tournaments.html">Tournaments</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+      <img src="images/court-clay.jpg" alt="Clay tennis court on a green hill">
+      <div class="page-hero-text">
+        <h1>Where the game comes <span class="script" style="color:#E08A4F">alive</span></h1>
+        <p>Find a tournament and take your place in the draw.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="toolbar">
+          <div>
+            <div class="filters">
+              <button class="filter-btn sport-btn active" type="button" data-sport="all">All sports</button>
+              <button class="filter-btn sport-btn" type="button" data-sport="tennis">Tennis</button>
+              <button class="filter-btn sport-btn" type="button" data-sport="padel">Padel</button>
+            </div>
+            <div class="filters">
+              <button class="filter-btn status-btn active" type="button" data-status="all">All</button>
+              <button class="filter-btn status-btn" type="button" data-status="upcoming">Upcoming</button>
+              <button class="filter-btn status-btn" type="button" data-status="past">Past</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="message" id="no-tournaments" hidden>No tournaments found.</p>
+
+        <div class="cards" id="tournament-list">
+        <article class="card tournament" data-sport="tennis" data-status="upcoming">
+          <img src="images/blog2.jpg" alt="Tennis courts between trees">
+          <div class="card-body">
+            <span class="label">Tennis</span><span class="status">Upcoming</span>
+            <h3>Spring Grass Open</h3>
+            <p><strong>12 - 16 May 2027</strong><br>Main Lawn</p>
+            <div class="details" hidden>
+              <p>Five days of singles and doubles on grass, open to members and guests.</p>
+              <p>Entry fee: &euro;40</p>
+              <a class="btn" href="register.html">Register to play</a>
+            </div>
+            <button class="details-btn" type="button">View details</button>
+          </div>
+        </article>
+        <article class="card tournament" data-sport="padel" data-status="upcoming">
+          <img src="images/blog3.jpg" alt="Coach talking to players">
+          <div class="card-body">
+            <span class="label">Padel</span><span class="status">Upcoming</span>
+            <h3>Courtly Padel Cup</h3>
+            <p><strong>3 - 4 July 2027</strong><br>Court Pavilion</p>
+            <div class="details" hidden>
+              <p>A weekend of mixed doubles with dinner on the terrace afterwards.</p>
+              <p>Entry fee: &euro;30</p>
+              <a class="btn" href="register.html">Register to play</a>
+            </div>
+            <button class="details-btn" type="button">View details</button>
+          </div>
+        </article>
+        <article class="card tournament" data-sport="tennis" data-status="upcoming">
+          <img src="images/court-clay.jpg" alt="Clay court on a hill">
+          <div class="card-body">
+            <span class="label">Tennis</span><span class="status">Upcoming</span>
+            <h3>Summer Invitational</h3>
+            <p><strong>21 - 25 August 2027</strong><br>Centre Court</p>
+            <div class="details" hidden>
+              <p>A draw for players of every level in the late summer light.</p>
+              <p>Entry fee: &euro;55</p>
+              <a class="btn" href="register.html">Register to play</a>
+            </div>
+            <button class="details-btn" type="button">View details</button>
+          </div>
+        </article>
+        <article class="card tournament" data-sport="padel" data-status="past">
+          <img src="images/runner.jpg" alt="Player running on clay">
+          <div class="card-body">
+            <span class="label">Padel</span><span class="status">Past</span>
+            <h3>Autumn Padel Classic</h3>
+            <p><strong>10 - 11 October 2026</strong><br>Court Pavilion</p>
+            <div class="details" hidden>
+              <p>The last padel tournament of the 2026 season.</p>
+              <p>Entry fee: &euro;30</p>
+              <a class="btn" href="register.html">Register to play</a>
+            </div>
+            <button class="details-btn" type="button">View details</button>
+          </div>
+        </article>
+        <article class="card tournament" data-sport="tennis" data-status="past">
+          <img src="images/blog5.jpg" alt="Children at the net">
+          <div class="card-body">
+            <span class="label">Tennis</span><span class="status">Past</span>
+            <h3>Courtly Clay Week</h3>
+            <p><strong>8 - 12 September 2026</strong><br>Clay Courts</p>
+            <div class="details" hidden>
+              <p>A week of long rallies on clay with the finals on Sunday.</p>
+              <p>Entry fee: &euro;40</p>
+              <a class="btn" href="register.html">Register to play</a>
+            </div>
+            <button class="details-btn" type="button">View details</button>
+          </div>
+        </article>
+        <article class="card tournament" data-sport="tennis" data-status="past">
+          <img src="images/blog1.jpg" alt="Player serving">
+          <div class="card-body">
+            <span class="label">Tennis</span><span class="status">Past</span>
+            <h3>Founders Cup</h3>
+            <p><strong>14 - 15 June 2026</strong><br>Main Lawn</p>
+            <div class="details" hidden>
+              <p>The tournament that opened our first season.</p>
+              <p>Entry fee: &euro;25</p>
+              <a class="btn" href="register.html">Register to play</a>
+            </div>
+            <button class="details-btn" type="button">View details</button>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <aside class="section section-dark center">
+      <div class="container">
+        <h2>Take your place in the draw</h2>
+        <p>Create a free account to register for upcoming tournaments.</p>
+        <a class="btn" href="register.html">Register now</a>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="logo" href="index.html">COURTLY<small>PREMIUM TENNIS CLUB</small></a>
+          <p>A premium tennis and padel club for people who love the game.</p>
+          <div class="social">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Facebook">FB</a>
+            <a href="#" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="tournaments.html">Tournaments</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Newsletter</h4>
+          <p>Subscribe to get news about tournaments and new products.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" id="newsletter-email" placeholder="Your email" required>
+            <button class="btn" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <p class="copyright">&copy; 2026 COURTLY. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

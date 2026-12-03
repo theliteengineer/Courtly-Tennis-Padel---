@@ -1,7 +1,6 @@
 
-// main.js
 
-// Mobile navigation
+
 var menuBtn = document.getElementById("menu-btn");
 var navLinks = document.getElementById("nav-links");
 
@@ -12,7 +11,6 @@ if (menuBtn && navLinks) {
 }
 
 
-// Home page slider
 var slides = document.querySelectorAll(".slide");
 var dots = document.querySelectorAll(".dot");
 var currentSlide = 0;
@@ -86,7 +84,6 @@ if (slides.length > 0) {
 }
 
 
-// Show and hide password
 var showButtons = document.querySelectorAll(".show-btn");
 
 showButtons.forEach(function (button) {
@@ -105,8 +102,6 @@ showButtons.forEach(function (button) {
   });
 });
 
-
-// Password hashing
 async function hashPassword(password) {
   var data = new TextEncoder().encode(password);
   var result = await crypto.subtle.digest("SHA-256", data);
@@ -118,14 +113,12 @@ async function hashPassword(password) {
 }
 
 
-// Get registered users
 function getUsers() {
   var users = localStorage.getItem("cl_users");
   return users ? JSON.parse(users) : [];
 }
 
 
-// Find an account by email
 function findUser(email) {
   var users = getUsers();
 
@@ -135,7 +128,6 @@ function findUser(email) {
 }
 
 
-// Login
 var loginForm = document.getElementById("login-form");
 
 if (loginForm) {
@@ -182,7 +174,6 @@ if (loginForm) {
   });
 
 
-  // Forgot password
   var forgotLink = document.getElementById("forgot-link");
   var resetForm = document.getElementById("reset-form");
 
@@ -219,7 +210,6 @@ if (loginForm) {
 }
 
 
-// Newsletter
 var newsletterForm = document.getElementById("newsletter-form");
 
 if (newsletterForm) {

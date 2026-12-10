@@ -1,5 +1,4 @@
 
-
 :root {
   --ivory: #FBF2D8;
   --sand: #EEDFC2;
@@ -112,6 +111,7 @@ p {
   text-align: center;
 }
 
+/* buttons */
 .btn {
   display: inline-block;
   padding: 14px 30px;
@@ -139,6 +139,7 @@ p {
   width: 100%;
 }
 
+/* header and navigation */
 .header {
   position: absolute;
   top: 20px;
@@ -205,6 +206,7 @@ p {
   cursor: pointer;
 }
 
+/* hero with slider */
 .hero {
   position: relative;
   height: 100vh;
@@ -301,6 +303,7 @@ p {
   background-color: var(--ivory);
 }
 
+/* page hero (about) */
 .page-hero {
   position: relative;
   display: flex;
@@ -344,6 +347,7 @@ p {
   font-size: 4rem;
 }
 
+/* two column layout */
 .two-columns {
   display: flex;
   align-items: center;
@@ -368,6 +372,7 @@ p {
   width: 100%;
 }
 
+/* cards */
 .cards {
   display: flex;
   flex-wrap: wrap;
@@ -422,6 +427,7 @@ p {
   color: var(--clay);
 }
 
+/* photo gallery row */
 .gallery {
   display: flex;
   gap: 20px;
@@ -445,6 +451,7 @@ p {
   margin: 0 auto;
 }
 
+/* newsletter */
 .newsletter-form {
   display: flex;
   gap: 12px;
@@ -472,6 +479,7 @@ input:focus {
   border-bottom-color: var(--clay);
 }
 
+/* login page */
 .login-page {
   display: flex;
   min-height: 100vh;
@@ -579,6 +587,7 @@ form {
   border-top: 1px solid var(--tan);
 }
 
+/* footer */
 .footer {
   margin: 16px;
   padding: 70px 0 30px;
@@ -651,6 +660,7 @@ form {
   font-size: 0.85rem;
 }
 
+/* tablet */
 @media (max-width: 900px) {
   h1 {
     font-size: 3.4rem;
@@ -723,6 +733,7 @@ form {
   }
 }
 
+/* phone */
 @media (max-width: 600px) {
   h1 {
     font-size: 2.6rem;

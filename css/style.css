@@ -767,3 +767,6 @@ form {
     height: 380px;
   }
 }
+body[data-protected] {
+  visibility: hidden;
+}

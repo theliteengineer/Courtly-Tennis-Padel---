@@ -1,3 +1,37 @@
+function getSession() {
+  try {
+    var saved = sessionStorage.getItem("cl_session") || localStorage.getItem("cl_session");
+    return saved ? JSON.parse(saved) : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+
+if (document.body.hasAttribute("data-protected")) {
+  if (getSession() === null) {
+    sessionStorage.setItem("cl_next", window.location.pathname.split("/").pop());
+    sessionStorage.setItem("cl_notice", "Please log in to see this page.");
+    window.location.replace("login.html");
+  } else {
+    document.body.style.visibility = "visible";
+  }
+}
+
+
+var loginLink = document.querySelector('#nav-links a[href="login.html"]');
+
+if (loginLink && getSession() !== null) {
+  loginLink.textContent = "Logout";
+
+  loginLink.addEventListener("click", function (event) {
+    event.preventDefault();
+    sessionStorage.removeItem("cl_session");
+    localStorage.removeItem("cl_session");
+    window.location.href = "index.html";
+  });
+}
+
 
 var menuBtn = document.getElementById("menu-btn");
 var navLinks = document.getElementById("nav-links");
@@ -141,6 +175,13 @@ var loginForm = document.getElementById("login-form");
 if (loginForm) {
   var loginMessage = document.getElementById("login-message");
 
+  var notice = sessionStorage.getItem("cl_notice");
+
+  if (notice && loginMessage) {
+    loginMessage.textContent = notice;
+    sessionStorage.removeItem("cl_notice");
+  }
+
   loginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
@@ -185,8 +226,11 @@ if (loginForm) {
       loginMessage.className = "message ok";
       loginMessage.textContent = "Welcome back, " + user.first + "!";
 
+      var nextPage = sessionStorage.getItem("cl_next") || "index.html";
+      sessionStorage.removeItem("cl_next");
+
       setTimeout(function () {
-        window.location.href = "index.html";
+        window.location.href = nextPage;
       }, 1200);
 
     } catch (error) {
